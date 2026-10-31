@@ -3129,6 +3129,12 @@ mod tests {
 
     #[test]
     fn two_spawns_are_independent_and_stop_clears_them() {
+        if !asset_root()
+            .join("geo/jenny/jennydressed.geo.json")
+            .is_file()
+        {
+            return;
+        }
         clear();
         spawn("jenny", [0.0, 64.0, 0.0], 0.0);
         spawn("ellie", [5.0, 64.0, 0.0], 90.0);

@@ -1,30 +1,32 @@
 # Validation
 
-Validated on Linux with Rust 1.95.0 on 2026-10-28, using the exact revisions in
-`compatibility.json` and the real bundle committed here.
+Validated on Linux on 2026-10-31 against the exact revisions in
+`compatibility.json`:
+
+- Horizon `256a52eb2fd28a1464dea7f4688d04b592367043`
+- horizon-mixins `4342a0bfbe71d4d14185528d64e496d6022f16a1`
+- mixin plan schema 6; native package schema 1; game `26.3`
 
 | Check | Result |
 |---|---|
 | `cargo fmt --all --check` | Pass |
-| `cargo clippy --workspace --all-targets --locked --offline -- -D warnings` | Pass |
-| `cargo test --workspace --locked --offline` | Runtime unit test passes |
-| `python3 tools/test_template.py` | Actual bundle compiles in the tiny fixture; original method calls/result, shared runtime, AST audit, unchanged bytes/mtimes and incompatible revision/target rejection pass |
-| `python3 tools/test_stage.py` | Complete pinned Horizon export stages deterministically; original checkout unchanged; exact HEAD/module audit passes |
-| `python3 tools/horizon.py check` | Actual `horizon-client` binary checks successfully with `--no-default-features` |
-| `python3 tools/horizon.py test` | The runtime's embedded test passes inside the actual Horizon game test binary |
+| `cargo test --workspace --locked --offline -- --test-threads=1` | 18 passed |
+| `python3 tools/horizon.py check --horizon ../horizon` | Pass |
+| `python3 tools/horizon.py build --horizon ../horizon` | Pass |
+| `python3 tools/horizon.py test --horizon ../horizon` | Pass |
+| `python3 tools/package_hnmod.py` | Produced `dist/sexmod-1.1.0.hnmod` |
+| Horizon `horizon_mods::index::native::Bundle::read` | Accepted `sexmod` 1.1.0, 19 files |
+| Latest launcher `native-build` | Built and selected `native-256a52e-3338b3ac88bc` |
+| Latest launcher `play` | Reached the first rendered frame without a panic |
 
-The native check reported 24.76 seconds in Cargo; the native test reported 41.49
-seconds. Both reused an existing external Cargo target directory with cached
-Horizon dependencies. These are compilation/test checks, not a fresh-build
-benchmark. Staging the full export took about 24 seconds per command on this
-machine; a repeated application preserved the stage.
+The archive is deterministic and source-only. It contains the native manifest
+and Rust/TOML files below `mixins/sexmod/`; it does not contain binaries,
+character assets, symlinks, or local paths. Full native checks need Git
+checkouts containing both pinned revisions and the pinned dependencies in
+Cargo's cache.
 
-No game was launched and no Minecraft resources or player data were read or
-changed. Interactive logging/gameplay remains a manual check with the compatible
-prepared resources. The source audit verifies only the declared HEAD statement
-and support module differ from pristine Rust ASTs; it does not claim compatibility
-with other Horizon revisions or arbitrary third-party mods.
-
-CI reproduces the formatting, clippy, standalone runtime and tiny-fixture tests.
-The full native checks additionally need a Horizon Git history containing the
-pin and its cached dependencies; use the commands in README.md to reproduce them.
+The launcher build used the `fast` profile and completed its first full build in
+3 min 58 s. On this NixOS host the launcher command was run inside a shell that
+provided ALSA and libudev development files. The smoke launch reported that
+optional `libflite.so.1` was unavailable, so narration was disabled; rendering
+and startup continued normally.

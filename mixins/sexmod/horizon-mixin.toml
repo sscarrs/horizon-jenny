@@ -1,10 +1,10 @@
 [mod]
 id = "sexmod"
-version = "1.0.0"
+version = "1.1.0"
 priority = 100
 
 [compatibility]
-horizon_revision = "028f60881678a9a0e3e198f693a82858fa475c76"
+horizon_revision = "256a52eb2fd28a1464dea7f4688d04b592367043"
 
 [[module]]
 id = "runtime"

@@ -1,8 +1,11 @@
 # Known limitations
 
-## Not a sandboxed mod
+## Native code is not sandboxed
 
-The output is a custom `horizon-client` binary produced with `horizon-mixins`. It is not `sexmod.hmod`. The HUD port in `../horizon-port` is unchanged and still projects models onto the HUD with a 1,024-shape cap. This client does not use that path.
+The `.hnmod` is a source bundle, not a dynamically loaded plugin. The Horizon
+launcher shows a native-code trust warning, applies it with `horizon-mixins`,
+and builds a custom executable for that instance. The archive pins exact
+Horizon and horizon-mixins revisions and does not contain character assets.
 
 ## Textures are resampled
 
@@ -41,4 +44,4 @@ Singleplayer joins an integrated server, so the mouse goes to the remote use and
 
 ## What a click does
 
-Right-click and left-click open the button list. The choice pays (unless the cost is zero or the player is creative) and starts that clip: Jenny blowjob, doggy, or strip; Ellie strip or cowgirl. Doggy and cowgirl strip first when she is still dressed. The cum bar is a HUD fill driven by the clip's sound cues. During a player scene the feet stay where you were when that clip started, so the posed head does not drag the camera, and Shift does not move you. A `moveCamera` cue still applies the mod's offset once. The mouse owns yaw and pitch. The Steve rig samples the local player's skin from the HUD atlas (`skins/…`, otherwise the wide or slim default). Wide versus slim arms follow the opaque texel at (54, 24), the same test as `GirlModel`. F5 stays free. This look and this skin have not been confirmed in game yet. `/sexmod pay`, `nude`, and `play` still work.
+Right-click and left-click open the button list. The choice pays (unless the cost is zero or the player is creative) and starts that clip: Jenny blowjob, doggy, or strip; Ellie strip or cowgirl. Doggy and cowgirl strip first when she is still dressed. The cum bar is a HUD fill driven by the clip's sound cues. During a player scene the eye follows `Head2`, nudged 0.3 blocks forward; its chosen side is held and small positional changes are filtered to prevent camera flips and shaking. The first frame aims the view and later frames leave yaw and pitch to the mouse. The Steve rig samples the local player's skin from the HUD atlas (`skins/…`, otherwise the wide or slim default). Wide versus slim arms follow the opaque texel at (54, 24), the same test as `GirlModel`. F5 stays free. `/sexmod pay`, `nude`, and `play` still work.

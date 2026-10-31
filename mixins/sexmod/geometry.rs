@@ -102,7 +102,7 @@ fn before_mobs(
             });
         }
     }
-    if !game.show_hitboxes {
+    if !game.debug_entry("entity_hitboxes") {
         return;
     }
     let Some(white) = game.gui.atlas.sprites.get("horizon/white").copied() else {

@@ -2,10 +2,12 @@
 
 Pinned by `compatibility.json` and checked against the local clones:
 
-- Horizon `028f60881678a9a0e3e198f693a82858fa475c76`
-- Horizon Mixins `0500ff24aa5933fca95a877ef41125353c4b4fe3` (0.5.0, plan schema 5)
+- Horizon `256a52eb2fd28a1464dea7f4688d04b592367043`
+- Horizon Mixins `4342a0bfbe71d4d14185528d64e496d6022f16a1` (0.6.0, plan schema 6)
 
 Staging copies that Horizon commit and applies the bundle. The upstream checkout is not modified.
+`horizon-native.json` and `tools/package_hnmod.py` wrap the same sources in a
+schema-1 `.hnmod` for the current launcher.
 
 ## Why the entity pipeline
 
