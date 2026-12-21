@@ -5,6 +5,159 @@ version = "1.1.0"
 [native]
 game = "26.4.1"
 
+[[native.module]]
+id = "runtime"
+file = "crates/horizon-client/src/game.rs"
+name = "sexmod"
+source = "mixins/sexmod/runtime.rs"
+
 [[native.mixin]]
-id = "sexmod"
-path = "mixins/sexmod"
+id = "before-command"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::commands::Game<'_>::run_command"
+helper = "mixins/sexmod/command.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "command", ty = "&str", value = "command" },
+]
+
+[[native.mixin]]
+id = "place-player"
+kind = "HEAD"
+target = "horizon_client::game::remote::Game<'_>::remote_send_state"
+helper = "mixins/sexmod/place.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "lock-movement"
+kind = "HEAD"
+target = "horizon_client::game::remote::Game<'_>::tick_remote"
+helper = "mixins/sexmod/lock.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "on-tick"
+kind = "HEAD"
+target = "horizon_client::game::Game<'_>::sync_player_body"
+helper = "mixins/sexmod/tick.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "hide-real-body"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::perspective::Game<'_>::player_model_geometry"
+helper = "mixins/sexmod/hide_body.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "self" },
+]
+
+[[native.mixin]]
+id = "entity-geometry"
+kind = "HEAD"
+target = "horizon_client::game::end::Game<'_>::end_geometry"
+helper = "mixins/sexmod/geometry.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "self" },
+  { name = "camera", ty = "glam::DVec3", value = "camera" },
+  { name = "out", ty = "&mut Vec<horizon_client::mesher::Vertex>", value = "out" },
+]
+
+[[native.mixin]]
+id = "entity-target"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::hand::Game<'_>::entity_targeted"
+helper = "mixins/sexmod/target.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "self" },
+]
+
+[[native.mixin]]
+id = "entity-use"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::Game<'_>::interact_entity"
+helper = "mixins/sexmod/interact.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "remote-use"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::remote::Game<'_>::remote_use_entity"
+helper = "mixins/sexmod/remote_use.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "hand", ty = "horizon_client::first_person::Hand", value = "hand" },
+]
+
+[[native.mixin]]
+id = "remote-attack"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::remote::Game<'_>::remote_start_attack"
+helper = "mixins/sexmod/remote_attack.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "entity-attack"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::Game<'_>::attack"
+helper = "mixins/sexmod/attack.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "menu-draw"
+kind = "RETURN"
+target = "horizon_client::game::Game<'_>::hud"
+helper = "mixins/sexmod/menu_draw.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "batch", ty = "HudBatch", value = "$value" },
+]
+
+[[native.mixin]]
+id = "menu-click"
+kind = "HEAD"
+target = "horizon_client::game::Game<'_>::reset_inventory_clicks"
+helper = "mixins/sexmod/menu_click.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "menu-key"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::Game<'_>::mapped_key"
+helper = "mixins/sexmod/menu_key.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "key", ty = "winit::keyboard::KeyCode", value = "key" },
+  { name = "pressed", ty = "bool", value = "pressed" },
+  { name = "repeat", ty = "bool", value = "repeat" },
+]
+
+[[native.mixin]]
+id = "atlas-extend"
+kind = "HEAD"
+target = "horizon_client::game::UiResources::load"
+helper = "mixins/sexmod/atlas.rs"
+bindings = [
+  { name = "root", ty = "&std::path::Path", value = "root" },
+]
