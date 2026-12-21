@@ -7,4 +7,4 @@ game = "26.4.1"
 
 [[native.mixin]]
 id = "sexmod"
-bundle = "mixins/sexmod"
+path = "mixins/sexmod"
