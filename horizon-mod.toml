@@ -1,8 +1,5 @@
-[mod]
 id = "sexmod"
 name = "Sex Mod"
 version = "1.1.0"
 
 [native]
-crate_dir = "."
-mixins = "mixins/sexmod/horizon-mixin.toml"
