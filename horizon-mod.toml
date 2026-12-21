@@ -6,4 +6,5 @@ version = "1.1.0"
 game = "26.4.1"
 
 [[native.mixin]]
+id = "sexmod"
 bundle = "mixins/sexmod"
