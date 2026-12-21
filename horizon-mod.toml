@@ -4,6 +4,7 @@ version = "1.1.0"
 
 [native]
 game = "26.4.1"
+horizon = "256a52eb2fd28a1464dea7f4688d04b592367043"
 
 [[native.module]]
 id = "runtime"
